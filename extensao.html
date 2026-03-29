@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>DOM: Página Interativa com JavaScript</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #d3d3d3;
+      padding: 20px;
+    }
+    button, select, input {
+      margin: 5px;
+      padding: 5px;
+    }
+    #contador {
+      font-size: 20px;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>DOM: Página Interativa com JavaScript</h1>
+
+  <button id="incrementar">Incrementar</button>
+  <button id="decrementar">Decrementar</button>
+  <p id="contador">0</p>
+
+  <input type="text" id="inputTexto" placeholder="Digite algo...">
+  <p id="contadorCaracteres">0 caracteres</p>
+
+  <div id="paragrafos"></div>
+
+  <div id="listaFixa">
+    <p>Ranyelson</p>
+    <p>Miriam</p>
+    <p>Emanuelle</p>
+    <p>Casa</p>
+  </div>
+
+  <div>
+    <label>Escolha o tipo de lista:</label>
+    <select id="tipoLista">
+      <option value="ul">Lista Não Ordenada</option>
+      <option value="ol">Lista Ordenada</option>
+    </select>
+    <button id="criarLista">Adicionar Lista</button>
+  </div>
+
+  <div id="listas"></div>
+
+  <button id="resetar">Resetar Tudo</button>
+
+  <script>
+    let contador = 0;
+
+    const contadorEl = document.getElementById("contador");
+    const btnInc = document.getElementById("incrementar");
+    const btnDec = document.getElementById("decrementar");
+    const input = document.getElementById("inputTexto");
+    const contadorCaracteres = document.getElementById("contadorCaracteres");
+    const paragrafosDiv = document.getElementById("paragrafos");
+    const tipoLista = document.getElementById("tipoLista");
+    const criarListaBtn = document.getElementById("criarLista");
+    const listasDiv = document.getElementById("listas");
+    const resetBtn = document.getElementById("resetar");
+
+    btnInc.addEventListener("click", () => {
+      contador++;
+      contadorEl.textContent = contador;
+    });
+
+    btnDec.addEventListener("click", () => {
+      if (contador > 0) {
+        contador--;
+        contadorEl.textContent = contador;
+      } else {
+        alert("O contador já está em zero!");
+      }
+    });
+
+    input.addEventListener("input", () => {
+      const texto = input.value.replace(/\s/g, "");
+      contadorCaracteres.textContent = texto.length + " caracteres";
+    });
+
+    input.addEventListener("keypress", (e) => {
+      if (e.key === "Enter" && input.value.trim() !== "") {
+        const p = document.createElement("p");
+        p.textContent = input.value;
+        paragrafosDiv.appendChild(p);
+        input.value = "";
+        contadorCaracteres.textContent = "0 caracteres";
+      }
+    });
+
+    criarListaBtn.addEventListener("click", () => {
+      const tipo = tipoLista.value;
+      const lista = document.createElement(tipo);
+
+      for (let i = 1; i <= 3; i++) {
+        const item = document.createElement("li");
+        item.textContent = "Item " + i;
+        lista.appendChild(item);
+      }
+
+      listasDiv.appendChild(lista);
+    });
+
+    resetBtn.addEventListener("click", () => {
+      contador = 0;
+      contadorEl.textContent = "0";
+      paragrafosDiv.innerHTML = "";
+      listasDiv.innerHTML = "";
+      input.value = "";
+      contadorCaracteres.textContent = "0 caracteres";
+    });
+  </script>
+
+</body>
+</html>
